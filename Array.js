@@ -51,22 +51,42 @@ console.log(arr3);
 console.log(arr3);
 let res=arr3.slice()  //Extracts Portion
 
+//Join - method that converts array element into single string, using a specific seperator
+let fruits = ["Apple", "Mango","Orange"];
+let res=fruits.join(" - ");
+console.log(res);                 Apple - Mango - Orange
+console.log(typeof res);          //String
+
+
 //Find - First Element that satisfy the condition
 let ranks=[44,54,33,98,66,45,32];
-//let res2=ranks.find(rank=>rank>43);
-//console.log(res2);
+let res2=ranks.find(rank=>rank>43);
+console.log(res2);
+
 
 //Filter - it satify the condition
+let ranks=[44,54,33,98,66,45,32];
 let res3=ranks.filter(rank=>rank>50);
 console.log(res3);
 
+
 //Searching
-console.log(arr.includes("user3"));
+console.log(ranks.includes(98));
 
 //IndexOf
-console.log(arr.indexOf("user4"));
-
+console.log(ranks.indexOf(33));
+*/
 //ITERATION
+
+//forEach method executes a callback function once for each element in array
+let products=["Shirt","pant","shoes"];
+products.forEach(function(products){
+    console.log(products);
+})
+
+
+
+/*
 //for of for (iterate values one by one)(Loop statement)
 let name = ["Gautam", "Gokul", "Alex", "Sanjay"];
 
@@ -99,13 +119,21 @@ console.log(products.length);
 for(let product of products){
   console.log("Total products: ", product);
 }
-*/
 
-/*
 //Map is used to transform every element of an array and return a new array
+
 let arr2 = ["Laptop", "Mobile", "TV", "Refridgelator", "Washing Machine"];
 let res = arr2.map((item) => item);
 console.log(res);
+
+//Map - helps in iteration with call back function , creates a new array
+
+let arr2=[23,44,21,55,67];
+let res=arr2.map(function(arr){
+  return arr*2;
+})
+console.log(res);
+
 
 let user = [
   { id: 1, name: "Gautam", dept: "MCA" },
@@ -114,10 +142,12 @@ let user = [
 ];
 let res2=user.map(users=>users.name);
 console.log(res2);
-*/
+
 
 let numbers = [10, 20, 30];
 let num=10;
 
 console.log(numbers[Symbol.iterator]);   //Iterable
 console.log(num[Symbol.iterator]);       //Not a Iterable
+
+*/

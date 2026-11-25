@@ -42,3 +42,8 @@ function calculateTotal(...num){
     return total;
 }
 console.log(calculateTotal(12,34,55,66,777,8,97,7));
+
+function user2(...names){
+    console.log(names);
+}
+user2("Hello","Hi","Bye");

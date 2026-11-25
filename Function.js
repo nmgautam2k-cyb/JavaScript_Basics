@@ -89,8 +89,26 @@ demo(1);  //can use this outside function
 let add=new Function("a","b", "return a+b");
 console.log(add(10,20));
 
+//new Functio with multiple statement - new Function(parameter1,parameter2,Function body);
+let calculate =new Function("a","b",`
+    let sum=a+b;
+    let sub=a-b;
+    let multiply=a*b;
 
+    console.log("Addition: ", sum);
+    console.log("Sub: ", sub);
+    console.log("Multiply: ", multiply);
+    `);
 
+    console.log("Value:",calculate(20,5));
+
+    //Formula Calculator
+    let formula= "return price*quantity";
+
+    let total=new Function("price","quantity",formula);
+
+    console.log(total(3,32));
+ 
 
 /*
 //URI ENCODING(PERCENTAGE ENCODING)

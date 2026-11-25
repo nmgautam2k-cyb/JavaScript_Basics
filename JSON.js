@@ -9,7 +9,7 @@ let user={
     dept:"MCA"
 }
 
-//JSON
+//JSON - Key should be quoted, does not supports object
 {
 "name":"Gautam",
 "age":22,

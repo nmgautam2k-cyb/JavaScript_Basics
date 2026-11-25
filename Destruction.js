@@ -21,7 +21,7 @@ console.log(dept);
 //Renaming key
 let {name:StudentName,price}=student;
 console.log(StudentName);
-*/
+
 
 //ARRAY DESTRUCTION
 let products=["Shirts","Pants","T-shirts","Hoodies"];
@@ -38,3 +38,20 @@ console.log(q3);
 //update
 let {e1,e2,e3,e4,e5="Jacket"}=products;
 console.log(e5);
+
+*/
+//Example (Destruction With Function) - Destruction is used to extract the values from arrary or object while fetching information from AOI
+let user={
+    name:"Laptop",
+    price:50000,
+    brand:"HP"
+};
+
+let {name,price,brand}=user;
+
+function displayProducts({name,price,brand}){
+    console.log("Product: "+name);
+    console.log("Price: "+price);
+    console.log("Brand: "+brand);
+}
+displayProducts(user);

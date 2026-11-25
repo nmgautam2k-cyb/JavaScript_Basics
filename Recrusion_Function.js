@@ -1,4 +1,7 @@
 //A Function call by itself is know as Recrussive Function
+//Base Case is a condition that stops the recrussive calls and prevent infinit recrussion
+//Recrussive case is the part of the function where it calls itself with a modified input to move closer to the base case
+//Benefits - used in divide and conqueror algorithm, Tree and Graph traversal etc
 /*
 function printNum(num){
     if(num>5){
@@ -46,27 +49,34 @@ function third() {
 first();
 
 
-//Login Validation code
-function login(username, password){
-    console.log("login started");
-    if(UserName(username)){
-        if(UserPass(password)){
-            console.log("Login Successfull");
-        }
-        else{
-            console.log("Login failed");
-        }
-        console.log("Login Finished");
+//Call stack function (Real Application Example)
+function buyProduct() {
+    console.log("Buy Now clicked");
+    checkLogin();
+}
+function checkLogin() {
+    let isLoggedIn = true;
+    if (isLoggedIn) {
+        console.log("User logged in successfully");
+        validateCart();
+    } else {
+        console.log("Please login first");
     }
 }
-
-function UserName(username){
-    console.log("validating Username");
-    return username=="Gautam";
+function validateCart() {
+    let cartItems = 1;
+    if (cartItems > 0) {
+        console.log("Cart validated");
+        calculateTotal();
+    } else {
+        console.log("Cart is empty");
+    }
 }
+function calculateTotal() {
+    let price = 1000;
+    let quantity = 2;
 
-function UserPass(password){
-    console.log("Validating Pass");
-    return password===1234;
+    let total = price * quantity;
+    console.log("Total Amount:", total);
 }
-login("Gautam",1234);
+buyProduct();
