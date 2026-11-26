@@ -8,6 +8,8 @@
 //Import - means accessing the exported varaibles, functions or classes from another 
 //Dynamic import means importing a module using import() expression at run time
 
+import {loadPro} from "./Module2.js"
+
 export let productName="Mobile";
 export let price= 45000;
 
@@ -17,3 +19,6 @@ export function products(){
 //export{productName,price};    exporting as whole - (ES6) 
 //module.exports={productName, price,products}; - CommonJS export
 
+
+
+loadPro();

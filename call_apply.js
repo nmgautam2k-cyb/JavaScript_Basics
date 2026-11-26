@@ -6,8 +6,8 @@ let user={
     Age:22,
     dept:"MCA"
 };
-
-function details(Mobile,TV){
+*/
+function details(name,Age){
     console.log(`User name is ${this.name} and his age is ${this.Age} and living in ${Mobile} ${TV}`);
 }
 

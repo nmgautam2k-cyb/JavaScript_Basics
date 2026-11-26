@@ -1,7 +1,8 @@
-    /*
+
 //Promise API - it provides built-in static methods that helps us to handle multiple promises and manage asynchronous operations
 //Promise.all() accepts multiple promises and waits until all promises are fullfilled
 
+/*
 let payment=false;
 let order=Promise.resolve("Order Placed");
 payment = new Promise((resolve,reject)=>{
@@ -22,12 +23,12 @@ Promise.all([order,payment,delivery])
         console.log(error);
     })
 
-
+*/
 //Promise.allSettled() - waits all promises to finish with status(fulfilled or Rejected)
 
 let order1=Promise.resolve("Order placed");
 let payment1= Promise.reject("Payment failed");
-let delivery1=Promise.rejected("Delivery failed");
+let delivery1=Promise.reject("Delivery failed");
 
 Promise.allSettled([order1,payment1,delivery1])
 .then((res)=>{
@@ -36,7 +37,7 @@ Promise.allSettled([order1,payment1,delivery1])
 .catch((error)=>{
     console.log(error);
 })
-
+/*
 //Promise.race() - takes multiple promises returns the result of the promise that settle first
 
 let p1=new Promise((resolve,reject)=>{
@@ -73,7 +74,7 @@ Promise.reject("Payment Failed")
 .then(()=>{
     console.log("Payment Failed");
 })
-    */
+   
 
 //Microtasks are small tasks that JS executes after current synchronous code finishes but beforre the next macrotask
 //Microtasks are used to execute promise callback
@@ -85,3 +86,4 @@ Promise.resolve().then(()=>{
 })
 
 console.log("End");
+ */
