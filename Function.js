@@ -115,3 +115,7 @@ let calculate =new Function("a","b",`
 let name="Gautam NM";
 console.log(encodeURIComponent(name));
 */
+
+let user=(name,age)=>`User name is ${name} and his age is ${age}`;
+
+console.log(user("gautam",22));

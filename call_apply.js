@@ -1,4 +1,4 @@
-//call() is a method which is used to execute the object wwith different functionality
+//call() is a method which is used to execute the object with different functionality
 //object name is passed as an argument using .call()
 
 let user={
@@ -6,7 +6,7 @@ let user={
     Age:22,
     dept:"MCA"
 };
-*/
+
 function details(name,Age){
     console.log(`User name is ${this.name} and his age is ${this.Age} and living in ${Mobile} ${TV}`);
 }

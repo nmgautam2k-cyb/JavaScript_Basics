@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Bubble</title>
+    <style>
+      form {
+        background-color: red;
+        text-align: center;
+        padding: 20px;
+      }
+      div {
+        background-color: blue;
+        padding: 20px;
+      }
+      p {
+        background-color: aqua;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="form">
+      <h1 id="head">Form</h1>
+
+      <div id="div">
+        DIV
+        <p id="para">Para</p>
+      </div>
+    </form>
+    <script>
+      //When an event occur on an HTML ELement, that can travel through the DOM tree in three phases
+      //1. Capturing phase - tarvels from outermost towards the target element
+      //2. Bubbling phase - Event travels from target element to ancestors
+
+      //we can stop propagation using event.stopProbogation() - it prevents an event from tarvelling through bubble and capture
+      /*
+      let form=document.getElementById("form");
+      let div=document.getElementById("div");
+      let para=document.getElementById("para");
+
+      form.addEventListener('click',(event)=>{
+        alert("form clicked")
+        console.log(`${event.target} element is clicked `)           //Event delegation is a technique in JS , it means attaching a event listener to parent instead of adding seperate to each child, when event occurs on child, it bubbles up to parent, where parent's event listner handles it
+      });                                                           //event.target on parent console helps us to know the child elements are clicked
+      div.addEventListener('click',()=>{
+        alert("div clicked");
+       // event.stopPropagation()
+      });
+      para.addEventListener('click',()=>{
+        alert("para clicked")
+      });*/
+
+      console.log(document);
+      console.log(window);
+    </script>
+  </body>
+</html>

@@ -14,7 +14,7 @@ console.log(res.next());   //returns two properties
 console.log(res.next());   //(value and done)  for done(true or false)  false when generator has not completed
 console.log(res.next());
 
-*/
+
 //async generator
 function getProduct(products){
     return new Promise((resolve,reject)=>{
@@ -41,6 +41,27 @@ async function display(){
     }
 }
 display();
+*/
 
+function* generateProductID() {
+
+    let id = 1000;
+
+    while (true) {
+
+        yield id;
+
+        id++;
+
+    }
+
+}
+
+let productID = generateProductID();
+
+console.log(productID.next().value);
+console.log(productID.next().value);
+console.log(productID.next().value);
+console.log(productID.next().value);
 
 

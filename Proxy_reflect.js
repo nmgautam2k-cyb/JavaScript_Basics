@@ -12,10 +12,21 @@ let userProxy= new Proxy(user,{
         if(property=="name"){
             console.log("Someone is trying to accessing");
         }
+        if(property == "age"){
+            console.log("Someone is acccessing age")
+        }
+        if(property == "email"){
+            console.log("someone is accessing email");
+        }
         return target[property];
         
     },
     set(target,property,value){
+
+        if(property =="name" && value.length<3){
+            console.log("Invalid name");
+            return true;
+        }
         
         if(property === 'age' && value<18){
             console.log("Invalid age");
@@ -34,7 +45,7 @@ userProxy.age=25;
 
 console.log(userProxy.age);
 
-//Reflect - is a built js obejct that provides methods to perform operations on objects. 
+//Reflect - is a built js object that provides methods to perform operations on objects. 
 //reflect.get(), reflect.set(), reflect.has(), reflect.deleteProperty
 let user2= {
     name: "Gautam",

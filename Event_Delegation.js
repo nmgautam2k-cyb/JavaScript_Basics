@@ -1,0 +1,2 @@
+//Event delegation is a technique in JS , it means attaching a event listener to parent instead of adding seperate to each child, when event occurs on child, it bubbles up to parent, where parent's event listner handles it
+//event.target on parent console helps us to know the child elements are clicked

@@ -9,7 +9,8 @@ let a=120,b=20;
 let add=eval("a+b");     //passing code as string.
 console.log(add);
 */
-//currying in JS
+/*
+//Currying in JS
 //Currying is a technique in JS where we transform a function that takes multiple arguments into a sequence of function, Each taking one argument at a time.  
 //Instead of passing all arguments at once, we pass one argument at a time using nested functions.  
 
@@ -54,3 +55,8 @@ let a=9084433234441235n;
 let b=BigInt(9084433234441236);
 console.log(a);
 console.log(a===b);
+
+//Unicode Transformation Format - JavaScript uses UTF-16
+
+*/
+

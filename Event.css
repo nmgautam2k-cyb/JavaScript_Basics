@@ -1,0 +1,46 @@
+*{
+    margin:0;
+    padding:0px;
+}
+body{
+    background-color:#f1f5f9;
+    display:flex;
+    justify-content:center;
+    padding-top:100px;
+}
+.input-cont{
+    margin-top:20px;
+
+}
+
+.input-cont input,button{
+    padding:10px;
+    border:solid black 1px;
+    border-radius:10px;
+}
+.deletebtn{
+    background-color:red;
+    margin-left:10px;
+    color:white;
+}
+#error{
+    color:red;
+    margin-top:20px;
+    font-size:14px;
+}
+#taskList{
+    list-style:none;
+    margin-top:20px;
+}
+#taskList li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:5px;
+    background-color:rgb(144, 141, 138)
+}
+.span-text{
+    color:black;
+}

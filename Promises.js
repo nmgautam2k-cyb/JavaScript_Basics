@@ -56,7 +56,7 @@ async function getProducts(){
 
 
 
-
+*/
 
 //Placing an order
 function placeOrder(payment){
@@ -74,6 +74,7 @@ function placeOrder(payment){
     });
 }
 
+/*
 async function process(){
     try{
         let result=await placeOrder(false);
@@ -111,26 +112,23 @@ placeOrder(true).then((message)=>{
     },4000)
 })
 
-
 */
-function placeorder(orderPlaced){
-    return new Promise((resolve,reject)=>{
-        if(orderPlaced){
-            resolve("Order Placed");
-        }
-        else{
-            reject("Failed");
-        }
-    })
-}
 
-async function OrderProcess(){
-    try{
-        let res= await placeorder(false);
-        console.log(res);
+//Error Handling with Promises
+let loginPromise= new Promise((resolve,reject)=>{
+    let pass="wrong123";
+
+    if(pass ==="admin123"){
+        resolve("Login Successfull");
     }
-    catch(error){
-        console.log(error);
+    else{
+        reject("Login Failed");
     }
-}
-OrderProcess();
+})
+
+loginPromise.then((message)=>{
+    console.log(message);
+})
+.catch((error)=>{
+    console.log(error);
+})

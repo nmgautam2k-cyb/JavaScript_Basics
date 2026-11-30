@@ -1,9 +1,9 @@
 
 //Promise API - it provides built-in static methods that helps us to handle multiple promises and manage asynchronous operations
-//Promise.all() accepts multiple promises and waits until all promises are fullfilled
+//Promise.all() - accepts multiple promises and waits until all promises are fullfilled
 
 /*
-let payment=false;
+let payment=true;
 let order=Promise.resolve("Order Placed");
 payment = new Promise((resolve,reject)=>{
     if(payment){
@@ -23,7 +23,7 @@ Promise.all([order,payment,delivery])
         console.log(error);
     })
 
-*/
+
 //Promise.allSettled() - waits all promises to finish with status(fulfilled or Rejected)
 
 let order1=Promise.resolve("Order placed");
@@ -37,7 +37,8 @@ Promise.allSettled([order1,payment1,delivery1])
 .catch((error)=>{
     console.log(error);
 })
-/*
+
+*/
 //Promise.race() - takes multiple promises returns the result of the promise that settle first
 
 let p1=new Promise((resolve,reject)=>{
@@ -62,7 +63,7 @@ Promise.race([p1,p2,p3]).then((result)=>{
     console.log(error);
 })
 
-/*
+
 //Promise.resolve - creates an already fulfilled promise with given value
 Promise.resolve("placed")
 .then((res)=>{

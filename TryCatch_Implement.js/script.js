@@ -32,7 +32,7 @@ class ConfirmPassError extends Error {
   }
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit",(event) => {
   event.preventDefault();
 
   let name = document.getElementById("name").value.trim();
@@ -51,12 +51,12 @@ form.addEventListener("submit", (event) => {
       throw new emailError("Email must end with @gmail.com");
     }
     if (userName.length < 5) {
-      throw new UnameError("Username must contain at least 5 characters");
+      throw new UnameError("at least 5 characters");
     }
     if (pass.length < 8) {
-      throw new PassError("Password must contain at least 8 characters");
+      throw new PassError(" at least 8 characters");
     }
-    if (pass !== ConfirmPass) {
+    if (pass!==ConfirmPass) {
       throw new ConfirmPassError("Passwords do not match");
     }
 

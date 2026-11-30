@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Custom Events - Shopping Cart</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+      }
+
+      .container {
+        width: 400px;
+        margin: 80px auto;
+        padding: 20px;
+        background-color: white;
+        border-radius: 10px;
+      }
+
+      h1,
+      h3 {
+        text-align: center;
+      }
+
+      .product {
+        padding: 20px;
+        background-color: #eeeeee;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      button {
+        padding: 10px 20px;
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .cart {
+        margin-top: 20px;
+        padding: 15px;
+        background-color: #e0f2fe;
+        border-radius: 8px;
+      }
+
+      #message {
+        text-align: center;
+        color: green;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Shopping Cart</h1>
+
+      <div class="product">
+        <h2>Nike Shoes</h2>
+        <p>Price: ₹2500</p>
+
+        <button id="addBtn">Add to Cart</button>
+      </div>
+
+      <div class="cart">
+        <h3>Cart Information</h3>
+
+        <p id="message">No products added yet.</p>
+
+        <p>Cart Count: <span id="cartCount">0</span></p>
+      </div>
+    </div>
+
+    <script>
+      //Broweser default action is a action that browser automatically performs when a particular events occurs
+      // clicking a link, submitting a form, clicking a checkbox, right clicking a webpage
+      //event.preventDefault();
+
+      //Custom event - is an event that we create manually using JS instead of relying on browser's builtin events
+      //inbuilt event - click , keydown, keyup
+      //custom events - userRegistered , product added
+
+      //DispatchEvent - When we create a custom event, it is only created — it won't execute automatically.
+
+      let addBtn = document.querySelector("#addBtn");
+      let message = document.querySelector("#message");
+      let cartCount = document.querySelector("#cartCount");
+
+      let count = 0;
+
+      // Listen for custom event
+      addBtn.addEventListener("productAdded", (event) => {
+        count++;
+
+        message.textContent = event.detail.productName + " added successfully!";
+
+        cartCount.textContent = count;
+      });
+
+      // Listen for normal click event
+      addBtn.addEventListener("click", () => {
+        // Create custom event
+        let customEvent = new CustomEvent("productAdded", {
+          detail: {
+            productName: "Nike Shoes",
+            price: 2500,
+          },
+        });
+
+        // Trigger custom event
+        addBtn.dispatchEvent(customEvent);
+      });
+    </script>
+  </body>
+</html>
