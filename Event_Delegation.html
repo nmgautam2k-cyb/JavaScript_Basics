@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Event Delegation</title>
+  </head>
+  <body>
+    <div id="parent">
+      <button>Hello</button>
+      <button>HI</button>
+      <button>BYE</button>
+    </div>
+
+    <p id="para"></p>
+
+    <script>
+      //Event Delegation is a technique where we attach a single event listner to a parent element instead of attaching seperate event listner to every child element
+      //suppose ive 3 buttons ,where we need to add seperate listner for 3 button, with event delegation we can add event to parent container
+
+      const parent=document.getElementById("parent");
+      const para= document.getElementById("para");
+      parent.addEventListener('click',(event)=>{
+        if(event.target.tagName ==="BUTTON"){            //event.target - identifies actual element that was clicked, tagName - tells us HTML tag name
+             para.textContent="Selected: " +event.target.textContent;                                         //we check whether clicked element is button
+        }
+      })
+
+    </script>
+  </body>
+</html>

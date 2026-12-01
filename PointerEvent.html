@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>PointerEvent</title>
+    </head>
+    <body>
+        <button id="btn">Touch me</button>
+        <p id="res"></p>
+        
+        <!--Keyboard Events-->
+        <input type="text" id="input-box" placeholder="Enter something">
+        <p id="key-msg"></p>
+
+        <script>
+            //Pointer event is used to detect the user interaction with webpage using difference pointing devices
+            //for example mouse, touchscreen,digital pen, what if user interact with webpage using mobile
+            //pointerdown, pointerup, pointermove, pointerleave, pointerenter, pointerenter, pointercancel
+
+            let btn=document.getElementById("btn");
+            let res=document.getElementById("res");
+
+            btn.addEventListener("pointerdown",(event)=>{
+                res.textContent="pointer pressed: "+ event.pointerType;
+            })
+            btn.addEventListener("pointerup",(event)=>{
+                res.textContent="pointer released: "+ event.pointerType;
+            })
+            btn.addEventListener("pointerenter",(event)=>{
+                res.textContent="pointer entered: "+ event.pointerType;
+            })
+            btn.addEventListener("pointerout",(event)=>{
+                res.textContent="pointer out: "+ event.pointerType;
+            })
+            btn.addEventListener("pointerleave",(event)=>{
+                res.textContent="pointer leave: "+ event.pointerType;
+            })
+
+            //Keyboard Event - keydown, keyup
+            let inputBox=document.getElementById("input-box");
+            let keyMsg=document.getElementById("key-msg");
+
+            inputBox.addEventListener("keydown",(event)=>{
+                keyMsg.textContent="Pressed: "+event.key;
+            })
+            inputBox.addEventListener("keyup",(event)=>{
+                keyMsg.textContent="Released: " + event.key;
+            })
+
+        </script>
+    </body>
+</html>

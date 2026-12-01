@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SubmitEvent</title>
+  </head>
+  <body>
+    <form id="register">
+      <input
+        type="text"
+        placeholder="Enter Username"
+        name="username"
+        id="username"
+      />
+      <input type="text" placeholder="Enter Email" name="email" />
+      <button type="submit">Register</button>
+    </form>
+
+    <script>
+      //Submit event occurs when form is submitted
+      // =>user clicks a submit form
+      // =>user enter inside an appropriate input field
+
+      //Submit Event & event.preventDefault()
+      let form = document.getElementById("register");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault(); //stops from default submission, browser performs certain actions automatically, if you dont want that action, you can use event.preventDefault
+
+        console.log("Form submitted");
+      });
+
+      //form.submit - helps to submit form automatically
+      //In real time example - User completes payment and ppayament is successfull and JS automatically submits the order form
+      let form1 = document.getElementById("register");
+
+      function validateForm() {
+        let username = document.getElementById("username");
+
+        if (username.length < 5) {
+          alert("must contains more than 5");
+        } else {
+          alert("validation Successfull");
+          form.submit(); //submits automatically
+        }
+      }
+
+      //form.requestSubmit- helps to triggers the default submission of the browser
+      //checks the form with HTML validation, if its valid it submits the form. if not, it prevents from submission
+
+      let form2= document.getElementById("register");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();                              //stops the browser submission
+      }); 
+
+      function submitForm() {
+        form.requestSubmit();                               //requests the browser submission               
+      }
+    </script>
+  </body>
+</html>

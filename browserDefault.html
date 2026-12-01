@@ -1,0 +1,44 @@
+
+<!doctype html>
+<html>
+<head>
+    <title>Default Events</title>
+</head>
+<body>
+
+    <form id="form">
+        <input type="text" id="user" placeholder="Enter username">
+
+        <input type="email" id="email" placeholder="Enter email">
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+
+        //Browser  has predefined events or behaviour executes automatically without writing JS code
+        //event.prevenDefault();
+        //events - navigation one page to another, right clicking option
+        const form = document.getElementById("form");
+        const username = document.getElementById("user");
+        const email = document.getElementById("email");
+        const msg = document.getElementById("message");
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            console.log("Submit event triggered");
+
+            if (username.value.trim() === "" || email.value.trim() === "") {
+                msg.textContent = "Please fill the fields";
+            }
+            else {
+                msg.textContent = "Registration Successful!";
+            }
+
+        });
+    </script>
+
+</body>
+</html>

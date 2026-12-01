@@ -1,14 +1,12 @@
 <!doctype html>
 <html>
   <head>
-    <title>Custom Events - Shopping Cart</title>
-
+    <title>Custom events</title>
     <style>
       body {
         font-family: Arial, sans-serif;
         background-color: #f2f2f2;
       }
-
       .container {
         width: 400px;
         margin: 80px auto;
@@ -16,9 +14,7 @@
         background-color: white;
         border-radius: 10px;
       }
-
-      h1,
-      h3 {
+      h1,h3 {
         text-align: center;
       }
 
@@ -37,7 +33,6 @@
         border-radius: 5px;
         cursor: pointer;
       }
-
       .cart {
         margin-top: 20px;
         padding: 15px;
@@ -54,7 +49,7 @@
 
   <body>
     <div class="container">
-      <h1>Shopping Cart</h1>
+      <h1>shopping Cart</h1>
 
       <div class="product">
         <h2>Nike Shoes</h2>
@@ -80,6 +75,8 @@
       //Custom event - is an event that we create manually using JS instead of relying on browser's builtin events
       //inbuilt event - click , keydown, keyup
       //custom events - userRegistered , product added
+      //we use custom events when we want oen part of our JS application to notify another part that something happened
+      //for examplee - loginsection announces loginSuccessfull
 
       //DispatchEvent - When we create a custom event, it is only created — it won't execute automatically.
 
@@ -88,28 +85,23 @@
       let cartCount = document.querySelector("#cartCount");
 
       let count = 0;
-
-      // Listen for custom event
       addBtn.addEventListener("productAdded", (event) => {
         count++;
-
-        message.textContent = event.detail.productName + " added successfully!";
-
+        message.textContent = event.detail.product+ " added successfully!";
         cartCount.textContent = count;
       });
 
-      // Listen for normal click event
       addBtn.addEventListener("click", () => {
-        // Create custom event
-        let customEvent = new CustomEvent("productAdded", {
+     
+        let customEvent =new CustomEvent("productAdded",{         // Create custom event
           detail: {
-            productName: "Nike Shoes",
+            product: "Nike Shoes",
             price: 2500,
           },
         });
 
-        // Trigger custom event
-        addBtn.dispatchEvent(customEvent);
+      
+        addBtn.dispatchEvent(customEvent);          //Triggers custom event
       });
     </script>
   </body>

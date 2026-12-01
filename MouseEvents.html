@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Mouse Events</title>
+    </head>
+    <body>
+        <button id="btn">Click me</button>
+        
+
+        <button id="btn1">Double Click</button>
+      
+
+        <button id="btn2">Mouse over</button>
+      
+
+        <button id="btn3">Mouse out</button>
+        
+        <button id="btn4">Mouse up and down</button>
+       
+        <button id="btn5">Mouse enter</button>
+
+      
+        <p id="message"></p>
+
+
+
+        <script>
+            //Mouse events are events occurs when user interacts with webpage using a mouse 
+            //click ,dblclick, mousedown, mouseup, mousemove, mouseout, mouseenter,mouseleave, contextmenu
+
+            let btn= document.getElementById("btn");
+            let msg= document.getElementById("message");
+
+            btn.addEventListener("click",()=>{
+                msg.textContent="Button clicked";
+            })
+
+            btn1.addEventListener("dblclick",()=>{
+                msg.textContent="Button double clicked";
+            })
+            btn2.addEventListener("mouseover",()=>{            //tracks mouse position
+                msg.textContent="Mouse over";
+            })
+            btn3.addEventListener("mouseout",()=>{             //Highlight product card
+                msg.textContent="Mouse out";
+            })
+            btn4.addEventListener("mousedown",()=>{             //Highlight product card
+                msg.textContent="Mouse button pressed";
+            })
+            btn4.addEventListener("mouseup",()=>{             //Highlight product card
+                msg.textContent="Mouse button released";
+            })
+            btn5.addEventListener("mouseenter",()=>{             //Highlight product card
+                msg.textContent="Mouse entered the box";
+            })
+
+
+        </script>
+    </body>
+</html>

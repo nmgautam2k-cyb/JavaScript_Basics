@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Events</title>
+    </head>
+    <body>
+        <input type="text" name="username" placeholder="Enter Username" id="username">
+        <p id="m"></p>
+
+
+
+        <script>
+            //these events helps to detect whether the user make changes or interaction with content of input field
+            //change, input, cut, copy, paste
+            //input event - occurs immedaitely whenever user changes the value of an input field
+            //typing a character, deleting a character, pasting text, editing input
+
+            /*
+            let username=document.getElementById("username");
+
+            username.addEventListener("input",()=>{
+                console.log(username.value);
+            })
+           
+
+            //changeEvent - occurs when user finishes changing value and commits changes
+            //It will print when we type and clicked outside the box
+            username.addEventListener("change",()=>{
+                console.log(username.value)
+            })
+
+             */
+            //cut Event - it helps to detect when user cuts the text with ctrl+x and removed from the input box 
+            username.addEventListener("cut",()=>{
+                console.log("cut the text");
+            })
+
+            //copy Event - it helps to detect when user cuts the text with ctrl+x and removed from the input box 
+            username.addEventListener("copy",()=>{
+                console.log("text copied");
+            })
+            
+            //paste Event - it helps to detect when user cuts the text with ctrl+x and removed from the input box 
+            username.addEventListener("paste",()=>{
+                console.log("text is pasted");
+            })
+
+        </script>
+    </body>
+</html>

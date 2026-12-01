@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Drag and Drop</title>
+    <style>
+      #box {
+        width: 100px;
+        height: 100px;
+        background: lightblue;
+        position: absolute;
+        cursor: grab;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #item {
+        width: 100px;
+        padding: 20px;
+        background: lightblue;
+        cursor: grab;
+      }
+
+      #dropbox {
+        width: 200px;
+        height: 150px;
+        margin-top: 30px;
+        border: 2px solid black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="box">Drag Me</div>
+
+    <div id="item" draggable="true">Drag Me</div>
+
+    <div id="dropbox">Drop Here</div>
+
+    <script>
+      //Dragging box
+      let box=document.getElementById("box");
+      isDragging=false;
+
+      box.addEventListener("mousedown",()=>{
+        isDragging=true;
+      });
+
+      document.addEventListener("mousemove",()=>{
+        if(isDragging){
+            box.style.left=event.clientX + "px";
+            box.style.top=event.clientY + "px";
+        }
+      });
+
+      document.addEventListener("mouseup",()=>{
+        isDragging=false;
+      });
+      
+
+      //Drag and Drop item
+      let item = document.getElementById("item");
+      let dropbox = document.getElementById("dropbox");
+
+      item.addEventListener("dragstart", () => {
+        console.log("Dragging started");
+      });
+
+      dropbox.addEventListener("dragover", (event) => {
+        event.preventDefault();
+      });
+
+      dropbox.addEventListener("drop", (event) => {
+        event.preventDefault();
+        dropbox.appendChild(item);
+        console.log("Item dropped successfully");
+      });
+    </script>
+  </body>
+</html>

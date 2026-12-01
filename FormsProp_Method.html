@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Form Properties and Methods</title>
+  </head>
+  <body>
+    <!-----
+
+        <form name="register">
+            <input type="text" name="username" placeholder="Enter username">
+            <input type="email" name="email" placeholder="Enter email">
+            <input type="number" placeholder="Enter age">
+            <button type="submit">Register</button>
+        </form><br>
+
+        <form name="login">
+            <input type="text" name="username" placeholder="Enter username " id="username">
+            <input type="email" name="email" placeholder="Enter Email">
+            <input type="password" placeholder="Enter Password" name="password">
+            <button type="submit">Login</button>
+        </form><br>
+        -->
+
+    <!-- .checked -Checks whether checkbox or radio button is selected-->
+    <label
+      ><input type="checkbox" id="terms" />
+      I accept the terms and conditions
+    </label>
+
+    <button id="btn">Check</button> <br><br>
+
+    <!---.Options-->
+    <label>Select your course:</label>
+
+    <select id="course">
+      <option value="java">Java</option>
+      <option value="python">Python</option>
+      <option value="javascript">JavaScript</option>
+      <option value="sql">SQL</option>
+    </select>
+
+    <button id="add-course">Add course</button> <br><br>
+
+
+    <script>
+      /*
+            let regForm=document.forms.register;
+            let logForm=document.forms.login;
+
+            console.log(regForm);
+            console.log(logForm);
+            console.log(regForm.elements);
+            console.log(logForm.elements.username);
+            console.log(logForm.elements[3]);
+
+            //Retrive Elements from form
+
+            let form=document.forms.register;
+
+             //Getting values - .value - textInput, emailInput, passwordInput
+            let username=form.elements.username.value;
+            let pass=form.elements.password.value;
+
+            //setting value 
+            let Uname=document.getElementById("username");
+            Uname.value="Gautam"
+            console.log(uname.value);
+
+
+            console.log(username);
+            console.log(pass);
+        */
+      //.checked
+      let terms = document.getElementById("terms");
+      let btn = document.getElementById("btn");
+
+      btn.addEventListener("click", () => {
+        console.log(terms.checked); //.check is used to check whether checkbox is selected or not
+      });
+
+      //.options - used to select values of the option from dropdown
+      let course=document.getElementById("course");
+      let addCourse=document.getElementById("add-course");
+      console.log(course.options[0]);
+      console.log(course.options[1]);
+      console.log(course.options[2]);
+      console.log(course.options[3]);
+      console.log(course.options.length);   //shows length of the options
+
+      //create new option
+
+      addCourse.addEventListener("click",()=>{
+        let options =new Option("JavaScript", "js"); //JavaScript displays and js is the value
+        let option2 =new Option("Node js", "Node");   
+        course.add(options);
+        course.add(option2);
+      })
+
+
+    </script>
+  </body>
+</html>

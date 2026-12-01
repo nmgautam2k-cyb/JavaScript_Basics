@@ -1,20 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-    <head>
-        <title>Events</title>
-        <link rel="stylesheet" href="Event.css">
-        <script src="Event_Listner.js" defer></script>
-    </head>
-    <body>
-        <div class="container">
-            <h1>To-Do List</h1>
+  <head>
+    <title>Events</title>
+  </head>
+  <body>
+    <button id="btn">Click me</button>
 
-            <div class="input-cont">
-                <input type="text" id="task-input" placeholder="Enter a task">
-                <button id="addBtn">Add Task</button>
-            </div>
-            <p id="error"></p>
-            <ul id="taskList"></ul>
-        </div>
-    </body>
+    <button id="addCart">Add to Cart</button>
+    <p>Cart items: <span id="count">0</span></p>
+    <p id="message"></p>
+
+    <script>
+      //Event Handler is a function that executes when a particular events occurs
+      const btn = document.getElementById("btn");
+      /*
+            btn.onclick=function(){
+                alert("button clicked");
+            }
+
+            //Event Listners listens for a particular event on html element and executes a function when that event occurs
+            btn.addEventListener('click',()=>{
+                alert("clicked")
+            })
+
+            
+            //Attaching Event handler and Event Listner
+            function hello(){
+                alert("HELLO");
+            }
+            btn.addEventListener("click",hello)   //dont pass it as functtion(), pass it as reference
+            */
+
+      //Multiple Events for same button, Acts synchronously
+
+      btn.addEventListener("click", function () {
+        console.log("First");
+      });
+
+      btn.addEventListener("click", function () {
+        console.log("Second");
+      });
+
+      btn.addEventListener("click", function () {
+        console.log("Third");
+      });
+
+      //Real Time application using multiple eventListner
+      const button = document.getElementById("addCart");
+      const count = document.getElementById("count");
+      const message = document.getElementById("message");
+
+      let cart= 0;
+
+      button.addEventListener("click", function () {
+        cart++;
+      });
+
+      button.addEventListener("click", function () {
+        count.textContent = cart;
+      });
+
+      button.addEventListener("click", function () {
+        message.textContent = "Product added successfully!";
+      });
+    </script>
+  </body>
 </html>

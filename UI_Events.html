@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <title>UI Events</title>
+    <style>
+      #container {
+        /*Scroll Event*/
+        height: 150px;
+        width: 300px;
+        overflow-y: auto;
+        border: 2px solid black;
+      }
+
+      #user {
+        border: 1px solid gray;
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 id="message">Resize your browser window</h2>
+
+    <!--Scroll Event-->
+    <div id="container">
+      <h2>Scroll</h2>
+      <p>Keep scrolling</p>
+      <p>hello</p>
+      <p>hello</p>
+      <p>hello</p>
+      <p>hello</p>
+      <p>hello</p>
+      <p>hello</p>
+      <p>hello</p>
+      <p>hello</p>
+    </div>
+
+    <p id="result"></p>
+
+    <!--Focus Event-->
+    <input type="text" id="user" placeholder="Enter username" />
+
+    <!---Load Event-->
+    <h2 id="mesg">Please wait</h2>
+
+    <!---Scroll Event-->
+    <h3 id="scroll-msg"></h3>
+
+    <script>
+      //UI stands for User Interface, UI occurs when user interacts with the webpage or something changes in the browser's interface
+      //when the webpage finishes loading, user resizes the browser window, when the user scrolls the webpage
+
+      //resizing window
+      let msg = document.getElementById("message");
+      window.addEventListener("resize", () => {
+        msg.textContent = "Browser window resized!";
+      });
+
+      //Scroll Event - to detect how far the user have been scrolled
+      let container = document.getElementById("container");
+      let result = document.getElementById("result");
+
+      container.addEventListener("scroll", () => {
+        result.textContent = "scrolling position: " + container.scrollTop; //returns how many pixel content have been scrolled vertically from top
+      });
+
+      //focus event - occurs when HTML element receives focus
+      //when we click inside an input field it becomes active and ready for typing, the focus event occurs
+
+      let username = document.getElementById("user");
+
+      username.addEventListener("focus", () => {      //when an input element become active
+        username.style.border = "2px solid blue";    
+      });
+
+      username.addEventListener("blur", () => {       //blur event occurs when an input element loses focus
+        username.style.border = "1px solid gray";
+      });
+
+      //Load Event  -  displays message when webpage is successfuly loaded
+      let message=document.getElementById("mesg");
+      window.addEventListener("load",()=>{
+        message.textContent="Website fully loaded";
+        
+      })
+
+      //Scroll Event
+      let ScrollMsg=document.getElementById("scroll-msg");
+      window.addEventListener("scroll",()=>{
+        ScrollMsg.textContent="You're Scrolling";
+      })
+
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Scrolbar</title>
+    <style>
+      .box {
+        width: 200px;
+        height: 100px;
+        padding: 20px;
+        border: solid black 5px;
+        overflow: scroll;
+        /*overflow: visible*/
+        /*overflow: auto;*/
+        /*overflow: hidden*/
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <p>First paragraph</p>
+      <p>Second paragraph</p>
+      <p>Third paragraph</p>
+      <p>Fourth paragraph</p>
+      <p>Fifth paragraph</p>
+      <p>Sixth paragraph</p>
+      <p>Seventh paragraph</p>
+    </div>
+
+    <script>
+      //CSS creates and contols the scroll bar where JS measures and monitot and control scrolling
+      //offset(Measures outer dimension) includes content, border,padding, border and scrollbar if included
+      //client(Measures inner dimension) includes content, padding
+      //ScrollWidth and height - measures total content dimension of element including the position that is hidden because it overflow the visisble area
+      /*
+      let box = document.getElementsByClassName("box");
+      console.log(box[0].offsetWidth);
+      console.log(box[0].offsetHeight);
+
+      console.log(box[0].clientWidth);
+      console.log(box[0].clientHeight);
+
+      console.log(box[0].scrollWidth);
+      console.log(box[0].scrollHeight);
+      
+      
+      console.log(window.innerHeight);
+      console.log(window.innerWidth);
+
+      */
+
+      //Real time  - Whenever new message arrives it takes us to the bottom of the chatbox
+
+      //Coordinates - helps us to identify the exact postion of HTML elements on webpage or browser window
+      //suppose ive button on my webpage and we can find the button location,ho it is far from top, left, where should popup appear relative to that button
+      //there are two coordinates - viewport and document coordinates
+
+      //ViewPort coordinates - visible area of the browser where the webpage is displayed
+      //clientX – Mouse position from the left side of the viewport.
+      //clientY – Mouse position from the top of the viewport.
+
+      document.addEventListener("click", (event) => {
+        console.log("X", event.clientX);
+        console.log("X", event.clientY);
+      });
+
+      document.addEventListener("click", function (event) {
+        console.log(event.pageX);
+        console.log(event.pageY);
+      });
+
+      //Document Coordinates -
+    </script>
+  </body>
+</html>
