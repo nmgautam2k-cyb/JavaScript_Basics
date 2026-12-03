@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>File and File Reader</title>
+        <script src="Fetch_download.js" defer></script> 
+    </head>
+    <body>
+        <h2>File and File Reader</h2>
+        <input type="file" accept=".jpg,.png" id="img">
+        <img id="preview" width="400px">
+
+
+        <script>
+            //Refer ArrayBuffer.js for Extra content of file and filereader
+            let inputImg=document.getElementById("img-view");
+            let img=document.getElementById("preview");
+
+            inputImg.addEventListener("change",()=>{
+                let file=inputImg.files[0];
+                console.log(file);
+
+                let reader = new FileReader();
+                reader.onload = function(){
+                    img.src=reader.result;
+                }
+                reader.readAsDataURL(file);
+            })
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Window and frames</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: rgb(48, 141, 144);
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: auto;
+        background: rgb(141, 140, 140);
+        padding: 25px;
+        border-radius: 12px;
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      .Search_btn{
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      input {
+        flex:2;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+      button {
+        padding: 12px 20px;
+        background: #000000;
+        color: white;
+        border: none;
+        border-radius: 6px;
+      }
+
+      iframe {
+        width: 100%;
+        height: 450px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="Search_btn">
+        <input
+          type="text"
+          id="url"
+          placeholder="Enter website URL"
+        />
+
+        <button id="btn">click</button>
+      </div>
+
+      <iframe id="myFrame" src="https://example.com"></iframe>
+    </div>
+    <script>
+            let url = document.getElementById("url");
+            let btn = document.getElementById("btn");
+            let frame = document.getElementById("myFrame");
+
+            btn.addEventListener("click", () => {
+              let website = url.value.trim();
+
+              if (!website) {
+                alert("Please enter a website URL");
+                return;
+              }
+              if (!website.startsWith("https://") && !website.startsWith("https://")) {
+                website="https://"+website;
+              }
+
+              frame.src = website;
+            });
+
+            //window represents browser window or tab where webpage is displayed //Every
+      //browser has its own window object, JS uses the Widnow Obejct to interact with
+      //browser console.log(window); //displays window Objects console.log(innerWidth);
+      //displays inner width console.log(innerHeight); console.log(outerWidth);
+      //console.log(outerHeight); console.log(location); console.log(document) ;
+      //Access the HTML element //frame is a area where webpage that displays another
+     // HTML document, In HTML we commonly use iframe element embedded another webpage
+    </script>
+  </body>
+</html>

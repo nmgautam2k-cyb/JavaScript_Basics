@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Form with Fetch</title>
+  </head>
+  <body>
+    <form id="form">
+      <label id="username">name</label>
+      <input type="text" placeholder="Enter name" name="username" />
+
+      <label id="age">Age</label>
+      <input type="number" placeholder="Enter Age" name="age" />
+
+      <label id="dept">dept</label>
+      <input type="text" placeholder="Enter dept" name="dept" />
+
+      <button type="submit" id="submit-btn">Submit</button>
+
+      <p id="msg"></p>
+    </form>
+
+    <script>
+      let form = document.getElementById("form");
+      let msg = document.getElementById("msg");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        let formData = new FormData(form);
+
+        try {
+          let response = await fetch("URL", {
+            method: "POST",
+            body: formData,
+          });
+
+          let data = await response.json();
+
+          if (!response.ok) {
+            throw new Error("Registration failed" + data.message);
+          }
+          msg.textContent = data.message;
+        } catch (error) {
+          msg.textContent = error.message;
+        }
+      });
+    </script>
+  </body>
+</html>

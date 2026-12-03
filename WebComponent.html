@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Custom Element</title>
+
+    <style>
+      h2 {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <user-profile></user-profile>
+
+    <!--CustomElement must contain hypen-->
+    <admin-profile>
+      <h2>gautam</h2>
+      <p>this is admin page</p>
+    </admin-profile>
+
+    <template id="productTemp">
+        <div class="products">
+            <h2></h2>
+            <p></p>
+        </div>
+    </template>
+    <div class="container"></div>
+
+    <script>
+      //custom element are developer created element that allow ius to define our own HTMl tags and their behaviour using JS
+      class UserProfile extends HTMLElement {
+        connectedCallback() {
+          //lifecycle method that the browser automatically calls when custom element is connected to the DOM
+          this.innerHTML = `<h2>Gautam</h2>
+                    <p>JavaScript Developer</p>`;
+        }
+      }
+      customElements.define("user-profile", UserProfile); //acts as a bridge
+
+
+
+      //Shadow DOM is a browser feature that allows us to keep an element's internal HTML structure and CSS styles seperate from main webpage
+      let element = document.querySelector("user-profile");
+
+      let shadow = element.attachShadow({
+        mode: "open",                             //mode:open returns shadow root object
+      });
+
+      shadow.innerHTML = `
+    <h2>Gautam</h2>
+    <p>JavaScript Developer</p>
+`;
+
+      //Template is an HTML Element allows us to define reuseable HTML content, the HTML content that is not displayed immediately when the page loads
+      //we can store HTML Elements inside a template and use JS to display them when required
+      //its like blueprint and we prepare structure once and reuse it whenever we need it
+
+      let temp=document.getElementById("productTemp");    
+      let cont=document.getElementById("container");
+
+      let clone=temp.content.cloneNode(true);           //access the template's content, cloneNode(true) - creates copy of the template
+      clone.querySelector("h2").textContent="Laptop";
+      clone.querySelector("p").textContent="Price: 50000";
+      cont.appendChild(clone);
+
+      //slot is a placeholder inside shadow DOM where we can display HTML content provided from outside the shadow DOM
+
+
+
+      //composition means combining the internal structure of component with external HTML content to create final component
+
+
+
+
+    </script>
+  </body>
+</html>

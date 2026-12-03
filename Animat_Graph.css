@@ -1,0 +1,79 @@
+/*Bezier Curve is a mathematical curve used to create smooth, curved paths between points*/
+/*Commonly used in CSS animation function, SVG Graphics, Logo and icon design, Motion Graphics, UI transitions*/
+/*Bezier curve uses 4 points they are   p0 - starting point, P1 - First control point, P2 - Second control point, P3 - Ending point*/
+
+.box{
+    width:100px;
+    height:100px;
+    background-color:blue;
+}
+/*
+.box {
+    width: 100px;
+    height: 100px;
+    background-color: blue;
+
+    transition: transform 5s cubic-bezier(1, 0.25, 0.3, 1);
+}
+
+.box:hover {
+    transform: translateY(100px);
+}
+
+*/
+
+/*CSS Animation allows us to animate HTML Element using CSS without writing JS*/
+/*We can control how an element changes its appearence over time such as moving element,changing bg color, increasing and decreasing size, fadein fadeout*/
+/*@keyframes defines the animation steps*/
+/*Animation applies to HTML elements*/
+
+/*
+.box {
+  width: 100px;
+  height: 100px;
+  background-color: blue;
+
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0% {
+    transform: translate(0); 
+  }
+
+  50% {
+    transform: translateY(150px); 
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+  */
+
+
+
+/*Loader*/
+.spinner {
+  width: 60px;
+  height: 60px;
+
+  border: 6px solid lightgray;
+  border-top: 6px solid blue;
+
+  border-radius: 50%;
+
+  animation: spin 1s linear infinite;
+ 
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+

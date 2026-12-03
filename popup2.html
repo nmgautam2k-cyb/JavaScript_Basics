@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Child Window</title>
+  </head>
+  <body>
+        <h3>Message from Parent</h3>
+    <p id="childMessage"></p>
+
+    <h3>Send Message to Parent</h3>
+    <input type="text" id="childInput" placeholder="Enter message" />
+    <button id="sendButton">Send</button>
+
+    <script>
+      let childMessage = document.getElementById("childMessage");
+      let childInput = document.getElementById("childInput");
+      let sendButton = document.getElementById("sendButton");
+
+      // Receive message from parent
+      window.addEventListener("message", (event) => {
+        if (event.origin !== window.location.origin) {
+          return;
+        }
+
+        childMessage.textContent = event.data;
+      });
+
+      // Send message to parent
+      sendButton.addEventListener("click", () => {
+        let message = childInput.value.trim();
+
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage(message, window.location.origin);
+        } else {
+          alert("Parent window is not available!");
+        }
+      });
+    </script>
+  </body>
+</html>

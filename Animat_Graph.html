@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Animation and Graphics</title>
+    <link rel="stylesheet" href="Animat_Graph.css" />
+  </head>
+  <body>
+    <div class="box"></div>
+     <div id="box"></div>
+
+
+    <!--<div class="spinner"></div>-->
+
+    <script>
+      //JS animation means changing HTML element's CSS properties dynamically using JS over time
+      //requestAnimation is a browser method that tells the browser to execute a callback before the next screen repaint
+
+      let box = document.getElementById("box");
+      let position = 0;
+
+      function animate() {
+        position += 2;
+        box.style.left = position +"px";
+
+        if (position<300) {
+          requestAnimationFrame(animate);
+        }
+      }
+      requestAnimationFrame(animate);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Mutation</title>
+    <script src="Window_Frames.js" defer></script>
+  </head>
+  <body>
+    <div id="container">
+      <p>First Content</p>
+    </div>
+
+    <button id="btn">Add Element</button>
+
+    <p>Hello This is JavaScript code , Welcome to JaaScript</p>
+
+    <!--Frames - iframes-->
+    <iframe id="myframe" srcdoc="<h2>Hello from iframe</h2>"></iframe>
+
+    <script>
+      /*
+            //Mutation - means changes made to the DOM, whenever JS changes HTML elements,attributes or content, DOM mutation occurs
+            //Mutation events - were older browser events designed to detect changes in the DOM and it is depreciated because they can cause performance problems, Instead we use mutation observer . Mutation event fired synchronously whenever DOM changes Occured
+            //Mutatation Observer is a moder JS API allows us to observer and detect the changes happening in DOM automatically. Performs asynchronously
+
+            let cont=document.getElementById("container");
+            let btn=document.getElementById("btn");
+
+            let observer=new MutationObserver(function(mutations){
+                console.log("Dom changed");
+
+                mutations.forEach(function(mutations){
+                    console.log(mutations);
+                })
+            });
+            observer.observe(container,{
+                childList:true
+            });
+
+            btn.addEventListener("click",()=>{
+                let newEle = document.createElement("p");
+                newEle.textContent="New element is added";
+                container.append(newEle);
+
+            })
+
+            //Selection - represents the text selected on webpage using mouse or keyboard
+
+            let selection = window.getSelection();
+            console.log(selection.toString());
+
+            //Range represents sepcific position of the content within the DOM
+            let range =document.createRange();
+            console.log(range.toString());
+
+            
+
+            //EventLoop - is a mechansim where JS manages the execution of synchronous and asynchrnous code
+            //Macro tasks are scheduled operations that the JS event loop executes after current synchronous code. setTimeout(),setInterval(), event callbacks etc
+        
+            //Macro tasks
+            console.log("First line");
+
+            setTimeout(()=>{
+                console.log("This is Macro Tasks");
+            },2000);
+
+            console.log("End");
+
+            */
+
+      //Micro Tasks - are scheduled operations that executes after synchrnous code and it executes before macro tasks
+      //Promises.then, catch,finally
+
+      console.log("start");
+
+      setTimeout(() => {
+        console.log("Macro task");
+      }, 2000);
+
+      Promise.resolve().then(() => {
+        console.log("micro tasks");
+      });
+
+      console.log("End");
+
+      //Frames -i frames
+      let frame = document.getElementById("myframe");
+      console.log(frame.contentWindow);
+      
+    </script>
+  </body>
+</html>

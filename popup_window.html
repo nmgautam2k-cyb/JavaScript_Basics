@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Popup</title>
+  </head>
+  <body>
+    <h2>Popup Window</h2>
+
+    <button id="opnbtn">Open popup</button>
+    <button id="cls-btn">Close Button</button>
+    <button id="blur-btn">Blur</button>
+    <button id="focus-btn">Focus</button>
+
+    <br><br>
+    <h1>Message for popup </h1>
+    <input type="text" placeholder="Enter Something" id="input-msg">
+    <button id="send-btn">Send</button>
+
+    <h3>Message from popup</h3>
+    <p id="msg"></p>
+
+    <script>
+      // Popup is a separate, small browser window.
+      let opnbtn = document.getElementById("opnbtn");
+      let blurbtn = document.getElementById("blur-btn");
+      let focusbtn = document.getElementById("focus-btn");
+      let clsbtn = document.getElementById("cls-btn");
+      let sndbtn = document.getElementById("send-btn");
+      let popup;
+      
+      opnbtn.addEventListener("click", () => {
+         popup = window.open(
+          "popup2.html",
+          "myPopup",
+          "width=300,height=200",
+        );
+      });
+
+      clsbtn.addEventListener("click", () => {
+        if (popup && !popup.closed) {
+          popup.close();
+        }
+      });
+
+      focusbtn.addEventListener("click", () => {
+        if (popup && !popup.closed) {
+          popup.focus();
+        }
+      });
+
+      blurbtn.addEventListener("click", () => {
+        if (popup && !popup.closed) {
+          popup.blur();
+        }
+      });
+
+      //send message
+      sndbtn.addEventListener("click",()=>{
+        let msg=document.getElementById("input-msg").value;
+        if(popup && !popup.closed){
+            popup.postMessage(msg,window.location.origin);
+        }
+      });
+
+      //receivemsg
+      window.addEventListener("message",(event)=>{
+        if(event.origin!==window.location.origin){
+            return;
+        }
+        let msg=document.getElementById("msg");
+        msg.textContent=event.data;
+
+      })
+
+      //Clickjacking attack is type of web security attack where attackers tricks the user into clicking something different from what they are clicking
+      //user clicks a normal button, but actually they are clicking a hidden button or another webiste (Uses iframe)
+      //Developers can protect their websites using HTTP response headers such as
+      // X-Frame-Options: DENY
+      //Content-Security-Policy:frame-ancestors 'none';
+
+
+
+
+      
+    </script>
+  </body>
+</html>
